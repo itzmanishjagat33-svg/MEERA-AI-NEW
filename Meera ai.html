@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEERA AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080f20;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 30px 18px;
+}
+h1 { color: #38dcff; font-size: 36px; margin-top: 35px; }
+.subtitle { color: #a8bdd5; }
+.orb {
+  width: 150px;
+  height: 150px;
+  border: 3px solid #38dcff;
+  border-radius: 50%;
+  margin: 45px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  box-shadow: 0 0 35px #087eae;
+}
+button {
+  display: block;
+  width: 85%;
+  max-width: 300px;
+  margin: 15px auto;
+  padding: 16px;
+  border: 0;
+  border-radius: 30px;
+  background: #38dcff;
+  color: #07111c;
+  font-size: 17px;
+}
+#message, #status {
+  color: #d7eaff;
+  margin: 22px auto;
+  max-width: 350px;
+  line-height: 1.6;
+}
+#status { color: #8da9c4; }
+</style>
+</head>
+<body>
+
+<h1>MEERA AI</h1>
+<p class="subtitle">YOUR PERSONAL AI ASSISTANT</p>
+
+<div class="orb">🎙️</div>
+
+<p id="message">नमस्ते Manish! मैं मीरा हूँ। ❤️</p>
+
+<button onclick="listen()">🎤 मीरा से बात करो</button>
+<button onclick="speak()">🔊 मीरा की आवाज़ सुनो</button>
+
+<p id="status">मीरा तैयार है।</p>
+
+<script>
+const message = document.getElementById("message");
+const statusText = document.getElementById("status");
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) {
+    statusText.innerText = "आवाज़ उपलब्ध नहीं है।";
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const voice = new SpeechSynthesisUtterance(text);
+  voice.lang = "hi-IN";
+  voice.rate = 0.9;
+  voice.pitch = 1;
+
+  speechSynthesis.speak(voice);
+}
+
+function speak() {
+  speakText("नमस्ते Manish! मैं मीरा हूँ। आपकी अपनी पर्सनल असिस्टेंट।");
+}
+
+function listen() {
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    statusText.innerText =
+      "Voice recognition उपलब्ध नहीं है। Chrome में खोलकर कोशिश करें।";
+    return;
+  }
+
+  const recognition = new Recognition();
+  recognition.lang = "hi-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = function() {
+    statusText.innerText = "मीरा सुन रही है... बोलिए!";
+  };
+
+  recognition.onresult = function(event) {
+    const words = event.results[0][0].transcript;
+    message.innerText = "आपने कहा: " + words;
+    statusText.innerText = "मीरा ने आपकी बात सुन ली।";
+  };
+
+  recognition.onerror = function(event) {
+    statusText.innerText = "समस्या: " + event.error;
+  };
+
+  recognition.onend = function() {
+    if (statusText.innerText === "मीरा सुन रही है... बोलिए!") {
+      statusText.innerText = "सुनना बंद हुआ।";
+    }
+  };
+
+  recognition.start();
+}
+</script>
+
+</body>
+</html>
