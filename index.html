@@ -113,6 +113,7 @@ function listen() {
     const words = event.results[0][0].transcript;
     message.innerText = "आपने कहा: " + words;
     statusText.innerText = "मीरा ने आपकी बात सुन ली।";
+    speakText("आपने कहा: " + words);
   };
 
   recognition.onerror = function(event) {
@@ -127,7 +128,4 @@ function listen() {
 
   recognition.start();
 }
-</script>
-
-</body>
-</html>
+  
