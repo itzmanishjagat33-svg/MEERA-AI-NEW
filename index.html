@@ -108,13 +108,23 @@ function listen() {
   recognition.onstart = function() {
     statusText.innerText = "मीरा सुन रही है... बोलिए!";
   };
+recognition.onresult = function(event) {
+  const words = event.results[0][0].transcript;
+  message.innerText = "आपने कहा: " + words;
+  statusText.innerText = "मीरा ने आपकी बात सुन ली।";
 
-  recognition.onresult = function(event) {
-    const words = event.results[0][0].transcript;
-    message.innerText = "आपने कहा: " + words;
-    statusText.innerText = "मीरा ने आपकी बात सुन ली।";
+  const command = words.toLowerCase();
+
+  if (
+    command.includes("hello") ||
+    command.includes("हेलो") ||
+    command.includes("हैलो")
+  ) {
+    speakText("Hello Manish! मैं आपकी मीरा हूँ। बताइए, क्या मदद करूँ?");
+  } else {
     speakText("आपने कहा: " + words);
-  };
+  }
+};
 
   recognition.onerror = function(event) {
     statusText.innerText = "समस्या: " + event.error;
